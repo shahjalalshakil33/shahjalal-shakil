@@ -6,15 +6,12 @@
     <title>SHAHJALAL SHAKIL | Professional Portfolio</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { plugins: [ tailwind.plugin(({ addVariant }) => addVariant('light-mode', 'body.light-mode &')) ] };
+    </script>
     <!-- Load Lucide Icons (type="module" removed for better compatibility) -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-    <script>
-    (function(){
-        emailjs.init("tdPmYav9nalU3R2Gh");
-        })();
-    </script>
 
     
 
@@ -76,6 +73,8 @@
             scroll-behavior: smooth;
             transition: background-color 0.6s ease, color 0.4s ease;
         }
+
+        html, body { overflow-x: clip; }
 
         body.menu-open {
             overflow: hidden;
@@ -686,109 +685,55 @@
             transform: scale(1.05);
             border-color: var(--primary-color);
         }
-        /* --- 3D Unfold Gallery FX --- */
-        .gallery-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 80px;
-            padding: 50px 0;
-            perspective: 1000px;
+        body.pj-open { overflow:hidden; }
+        .pj-page { position:fixed; inset:0; z-index:150; overflow-y:auto; overscroll-behavior:contain; background:var(--bg-color); color:var(--text-color); }
+        .pj-page[hidden] { display:none; }
+        .pj-btn { display:inline-block; padding:10px 24px; border-radius:999px; color:#fff; font-weight:600; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); }
+        .pj-track { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:8px 2px 16px; scrollbar-width:thin; }
+        .pj-track > article { flex:0 0 85%; scroll-snap-align:start; display:flex; flex-direction:column; }
+        @media (min-width:768px) { .pj-track > article { flex-basis:calc((100% - 20px) / 2); } }
+        @media (min-width:1024px) { .pj-track > article { flex-basis:calc((100% - 40px) / 3); } }
+        .pj-arrows { display:flex; justify-content:center; gap:16px; margin-top:12px; }
+        .pj-arrows button { font-size:22px; line-height:1.2; }
+        @media (hover:none) {
+            #social .social-slider-container { width:auto; }
+            #social .social-slider-container > div { opacity:1; }
         }
+        .br-window { overflow:hidden; padding:8px 0; }
+        .br-track { display:flex; width:max-content; animation:br-slide 30s linear infinite; }
+        .br-track:hover { animation-play-state:paused; }
+        .br-card { flex:0 0 200px; margin-right:16px; }
+        @keyframes br-slide { to { transform:translateX(-50%); } }
+        .pj-video { width:100%; aspect-ratio:16/9; border:0; border-radius:16px; }
 
-        .unfold-card {
-            position: relative;
-            width: 200px;
-            height: 150px;
-            transform-style: preserve-3d;
-            transform: rotateX(30deg);
-            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-        }
+        /* --- Premium Gallery --- */
+        .pg-filters { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:2rem; }
+        .pg-filter { padding:8px 20px; border-radius:999px; border:1px solid rgba(127,127,127,.35); font-size:.875rem; font-weight:600; transition:.3s; }
+        .pg-filter:hover { border-color:var(--primary-color); }
+        .pg-filter.active { background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); border-color:transparent; color:#fff; }
+        .pg-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
+        @media (min-width:768px) { .pg-grid { grid-template-columns:repeat(3, 1fr); } }
+        @media (min-width:1024px) { .pg-grid { grid-template-columns:repeat(4, 1fr); } }
+        .pg-item { display:block; position:relative; width:100%; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:var(--card-bg); box-shadow:0 8px 24px rgba(0,0,0,.25); }
+        .pg-item img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+        .pg-item:hover img, .pg-item:focus-visible img { transform:scale(1.07); }
+        .pg-cap { position:absolute; left:0; right:0; bottom:0; padding:40px 16px 14px; text-align:left; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.85)); opacity:0; transform:translateY(10px); transition:.35s; }
+        .pg-cap b { display:block; }
+        .pg-cap small { color:#93c5fd; text-transform:uppercase; letter-spacing:1.5px; font-size:.7rem; }
+        .pg-item:hover .pg-cap, .pg-item:focus-visible .pg-cap { opacity:1; transform:none; }
+        @media (hover:none) { .pg-cap { opacity:1; transform:none; } }
+        .pg-more { display:block; margin:1.5rem auto 0; padding:12px 32px; border-radius:999px; color:#fff; font-weight:600; background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); }
+        .pg-more[hidden] { display:none; }
+        .pg-box { position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; flex-direction:column; background:rgba(3,7,18,.95); padding:60px 12px; color:#fff; }
+        .pg-box.open { display:flex; }
+        .pg-box img { max-width:100%; max-height:75vh; border-radius:12px; object-fit:contain; }
+        .pg-box p { margin-top:14px; text-align:center; }
+        .pg-btn { position:absolute; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.15); font-size:28px; line-height:1; }
+        .pg-btn:hover { background:var(--primary-color); }
+        .pg-close { top:12px; right:12px; }
+        .pg-prev { left:10px; bottom:12px; }
+        .pg-next { right:10px; bottom:12px; }
 
-        /* Hover or Active state triggers unfold */
-        .unfold-card:hover, .unfold-card.active {
-            transform: rotateX(0deg) translateZ(50px);
-            z-index: 50;
-        }
-
-        .unfold-card .fragment-list {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-            list-style: none;
-            transform-style: preserve-3d;
-        }
-
-        .unfold-card .fragment-list li {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            background-size: 300% 300%;
-            background-repeat: no-repeat;
-            backface-visibility: hidden;
-            transition: transform 0.5s, filter 0.5s, opacity 0.5s;
-            filter: grayscale(0.6);
-            border: 0.5px solid rgba(255,255,255,0.1);
-        }
-
-        .unfold-card:hover li, .unfold-card.active li {
-            filter: grayscale(0);
-        }
-
-        /* Fragments positioning Logic */
-        /* Center piece */
-        .unfold-card li:nth-child(1) { background-position: center center; z-index: 10; transform: none; }
-        
-        /* Spread Positions */
-        .unfold-card li:nth-child(2) { background-position: right center; left: 100%; transform-origin: left; transform: rotateY(170deg); }
-        .unfold-card li:nth-child(3) { background-position: center bottom; top: 100%; transform-origin: top; transform: rotateX(-170deg); }
-        .unfold-card li:nth-child(4) { background-position: left center; left: -100%; transform-origin: right; transform: rotateY(-170deg); }
-        .unfold-card li:nth-child(5) { background-position: center top; top: -100%; transform-origin: bottom; transform: rotateX(170deg); }
-        
-        /* Corners */
-        .unfold-card li:nth-child(6) { background-position: right bottom; top: 100%; left: 100%; transform-origin: top; transform: rotateX(-170deg); }
-        .unfold-card li:nth-child(7) { background-position: left bottom; top: 100%; left: -100%; transform-origin: right; transform: rotateY(-170deg); }
-        .unfold-card li:nth-child(8) { background-position: left top; top: -100%; left: -100%; transform-origin: bottom; transform: rotateX(170deg); }
-        .unfold-card li:nth-child(9) { background-position: right top; top: -100%; left: 100%; transform-origin: left; transform: rotateY(170deg); }
-
-        /* Final State on Hover/Active */
-        .unfold-card:hover li:nth-child(2), .unfold-card:hover li:nth-child(4),
-        .unfold-card:hover li:nth-child(7), .unfold-card:hover li:nth-child(9),
-        .unfold-card.active li:nth-child(2), .unfold-card.active li:nth-child(4),
-        .unfold-card.active li:nth-child(7), .unfold-card.active li:nth-child(9) { transform: rotateY(0); }
-
-        .unfold-card:hover li:nth-child(3), .unfold-card:hover li:nth-child(5),
-        .unfold-card:hover li:nth-child(6), .unfold-card:hover li:nth-child(8),
-        .unfold-card.active li:nth-child(3), .unfold-card.active li:nth-child(5),
-        .unfold-card.active li:nth-child(6), .unfold-card.active li:nth-child(8) { transform: rotateX(0); }
-
-        /* Transition Delays */
-        .unfold-card li:nth-child(n+6) { transition-delay: 0s; }
-        .unfold-card:hover li:nth-child(n+6), .unfold-card.active li:nth-child(n+6) { transition-delay: 0.2s; }
-
-        /* Card Content (Visible only on unfold) */
-        .card-label {
-            position: absolute;
-            bottom: -60px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            opacity: 0;
-            transition: all 0.4s;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--primary-color);
-        }
-        .unfold-card:hover .card-label, .unfold-card.active .card-label {
-            opacity: 1;
-            bottom: -110px;
-        }
         @keyframes slideAndBack {
             0% { transform: scale(1.5) translateX(0); z-index: 100; }
             40% { transform: scale(1) translateX(-160%) rotateZ(-10deg); z-index: 100; }
@@ -860,6 +805,7 @@
             font-weight: 500;
             transition: 0.3s ease;
         }
+        body.light-mode .footer-link { color: #1d4ed8; }
         .footer-link:hover {
             color: #77faea;
             text-shadow: 0 0 8px rgba(124, 124, 255, 0.8);
@@ -896,10 +842,6 @@
                         <i data-lucide="briefcase" class="nav-icon"></i>
                         <span class="icon-label">Journey</span>
                     </a>
-                    <a href="#projects" class="nav-icon-button" title="Creations">
-                        <i data-lucide="folder-check" class="nav-icon"></i>
-                        <span class="icon-label">Creations</span>
-                    </a>
                     <a href="#education" class="nav-icon-button" title="Qualifications">
                         <i data-lucide="graduation-cap" class="nav-icon"></i>
                         <span class="icon-label">Qualifications</span>
@@ -907,6 +849,10 @@
                     <a href="#training" class="nav-icon-button" title="Training">
                         <i data-lucide="activity" class="nav-icon"></i>
                         <span class="icon-label">Training</span>
+                    </a>
+                    <a href="#projects" class="nav-icon-button" title="Creations">
+                        <i data-lucide="folder-check" class="nav-icon"></i>
+                        <span class="icon-label">Creations</span>
                     </a>
                     <a href="#gallery" class="nav-icon-button" title="Gallery">
                         <i data-lucide="image" class="nav-icon"></i>
@@ -958,9 +904,9 @@
                 <a href="#about" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Profile</a>
                 <a href="#skills" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Capabilities</a>
                 <a href="#experience" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Journey</a>
-                <a href="#projects" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Creations</a>
                 <a href="#education" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Education</a>
                 <a href="#training" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Training</a>
+                <a href="#projects" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Creations</a>
                 <a href="#gallery" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Gallery</a>
                 <a href="#contact" class="mobile-nav-link text-lg font-medium hover:text-blue-400 transition py-3 px-2 rounded-md">Reach Out</a>
             </div>
@@ -998,7 +944,7 @@
                                 My career objective is to obtain a challenging, long-term position that requires a strong sense of responsibility and commitment, allowing me to develop my skills and creativity. My expertise focuses on troubleshooting machinery, mechanical systems, electrical equipment, and providing textile testing and calibration services.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                                <a href="https://drive.google.com/file/d/1jCLLTaJxxg5dxN-tFO2HYnS9JsTMJZ56/view?usp=sharing" onclick="alert('Do You Want To Download the CV File?');" class="inline-flex items-center btn-glow-gradient bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 shadow-xl light-mode:bg-gray-300 light-mode:text-gray-800 light-mode:hover:bg-gray-400 scroll-reveal" style="--delay: 0s;">
+                                <a href="https://drive.google.com/file/d/1jCLLTaJxxg5dxN-tFO2HYnS9JsTMJZ56/view?usp=sharing" target="_blank" rel="noopener" class="inline-flex items-center btn-glow-gradient bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-300 shadow-xl scroll-reveal" style="--delay: 0s;">
                                      My Resume <i data-lucide="download" class="w-5 h-5 ml-2"></i>
                                 </a>
                             </div>
@@ -1088,12 +1034,11 @@
                     <h4 class="text-3xl font-bold gradient-text">Engineer (Service & Support)</h4>
                     <p class="text-lg text-color-2 mb-2 font-bold  ">Power Pro</p>
                     <ul class="list-disc list-inside text-black-400 space-y-1 light-mode:text-black-600">
-                        <li>Diagnose and troubleshoot technical issues in machinery, mechanical systems, and electrical appliances, ensuring timely and effective resolution.</li>
-                        <li>Install, service, and maintain textile testing machines and laundry systems, including Electrolux washers, dryers, and ironing machines.</li>
-                        <li>Conducting calibration services for various laboratory and industrial equipment to maintain accuracy and compliance with industry standards.</li>
-                        <li>Implement problem solving strategies to identify root causes, gather technical information, and implement sustainable solutions.</li>
-                        <li>Conduct recruitment and selection processes to meet organizational manpower requirements.</li>
-                        <li>Voluntarily travel to client sites and project locations, taking full responsibility for delivering assigned tasks and services.</li>
+                        <li>Install, commission and service Daelim Starlet laboratory dyeing equipment.</li>
+                        <li>Maintain Electrolux washers, dryers and ironing systems.</li>
+                        <li>Provide technical support for VeriVide, Pantone and SDC products.</li>
+                        <li>Calibrate laboratory instruments to maintain accuracy and compliance.</li>
+                        <li>Train client teams on equipment operation and programming.</li>
                     </ul>
                 </div>
                 
@@ -1103,12 +1048,10 @@
                     <h4 class="text-3xl font-bold gradient-text">Engineer (Service & Calibration)</h4>
                     <p class="text-lg text-color-2 mb-2 font-bold  ">Farabi Corporation</p>
                     <ul class="list-disc list-inside text-black-400 space-y-1 light-mode:text-black-600">
-                        <li>Diagnose and troubleshoot technical issues in machinery, mechanical systems, and electrical appliances, ensuring timely and effective resolution.</li>
-                        <li>Install, service, and maintain textile testing machines and laundry systems, including Electrolux washers, dryers, and ironing machines.</li>
-                        <li>Conducting calibration services for various laboratory and industrial equipment to maintain accuracy and compliance with industry standards.</li>
-                        <li>Implement problem solving strategies to identify root causes, gather technical information, and implement sustainable solutions.</li>
-                        <li>Conduct recruitment and selection processes to meet organizational manpower requirements.</li>
-                        <li>Voluntarily travel to client sites and project locations, taking full responsibility for delivering assigned tasks and services.</li>
+                        <li>Serviced and maintained Electrolux laundry systems, including washers, dryers and ironers.</li>
+                        <li>Supported VeriVide, Pantone and SDC textile testing products.</li>
+                        <li>Carried out calibration of laboratory and industrial equipment.</li>
+                        <li>Troubleshot mechanical and electrical faults at client sites.</li>
                     </ul>
                 </div>
 
@@ -1118,13 +1061,10 @@
                     <h4 class="text-3xl font-bold gradient-text">Asst. Engineer (Service & Calibration)</h4>
                     <p class="text-lg text-color-2 mb-2 font-bold">SmartCare Solution Ltd.</p>
                     <ul class="list-disc list-inside text-black-400 space-y-1 light-mode:text-black-600">
-                        <li>Diagnose and troubleshoot technical issues in machinery, mechanical systems, and electrical appliances, ensuring timely and effective resolution.</li>
-                        <li>Install, service, and maintain textile testing machines and laundry systems, including Electrolux washers, dryers, and ironing machines.</li>
-                        <li>Conducting calibration services for various laboratory and industrial equipment to maintain accuracy and compliance with industry standards.</li>
-                        <li>Implement problem solving strategies to identify root causes, gather technical information, and implement sustainable solutions.</li>
-                        <li>Conduct recruitment and selection processes to meet organizational manpower requirements.</li>
-                        <li>Voluntarily travel to client sites and project locations, taking full responsibility for delivering assigned tasks and services.</li>
-                        <li>Managing Recruitment & Selection Process as per requirements</li>
+                        <li>Assisted with installation and preventive maintenance of textile testing machines.</li>
+                        <li>Repaired and maintained Electrolux washing, drying and ironing equipment.</li>
+                        <li>Supported calibration work and users of VeriVide, Pantone and SDC products.</li>
+                        <li>Managed recruitment and selection as required.</li>
                     </ul>
                 </div>
 
@@ -1135,7 +1075,7 @@
                     <p class="text-lg text-color-2 mb-2 font-bold">MastTech International Ltd</p>
                     <ul class="list-disc list-inside text-black-400 space-y-1 light-mode:text-black-600">
                         <li>Diagnose and troubleshoot technical issues in machinery, mechanical systems, and electrical appliances, ensuring timely and effective resolution.</li>
-                        <li>Install, service, and maintain textile testing machines and laundry systems, includingKURISH (Auto cutter, Spreading Machine), Algotex (Cutter-Plotter, Plotter), ZSK(Embroidery).</li>
+                        <li>Install, service, and maintain textile testing machines and laundry systems, including KURISH (Auto cutter, Spreading Machine), Algotex (Cutter-Plotter, Plotter), ZSK(Embroidery).</li>
                         <li>Conducting calibration services for various laboratory and industrial equipment to maintain accuracy and compliance with industry standards.</li>
                         <li>Implement problem solving strategies to identify root causes, gather technical information, and implement sustainable solutions.</li>
                         <li>Conduct recruitment and selection processes to meet organizational manpower requirements.</li>
@@ -1162,37 +1102,6 @@
 
             </div>
         </section>
-
-        <!-- 4. Projects Section -->
-        <section id="projects" class="py-24 border-t border-white/5">
-            <div class="text-center mb-16 scroll-reveal">
-                <h3 class="text-4xl font-bold mb-12 text-center gradient-text scroll-reveal">
-                    <i data-lucide="folder-check" class="inline-block w-8 h-8 mr-3"></i> Projects
-                </h3>
-            </div>
-            
-            <div class="max-w-4xl mx-auto spotlight-card scroll-reveal">
-                <div class="spotlight-inner" id="spotlight-trigger">
-                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
-                        <i data-lucide="lock" class="text-blue-500 w-8 h-8"></i>
-                    </div>
-                    
-                    <h2 class="spotlight-text flex text-center justify-center">Coming Soon!</h2>
-                    
-                    <p class="text-white-500 light-mode:text-black-800 font-medium mt-6 text-center max-sm">
-                        Currently focused on developing innovative solutions in textile laboratory machinery servicing. Detailed project showcases and case studies will be featured here soon, highlighting successful installations, complex troubleshooting achievements, and advanced calibration projects.
-                    </p>
-                    
-                    <div class="mt-10 flex gap-3">
-                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></span>
-                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
-                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
 
         <!-- 5. Education Section -->
         <section id="education" class="py-16 border-t border-gray-800 light-mode:border-gray-300">
@@ -1293,7 +1202,7 @@
                     <div class="training-item">
                         <img src="https://i.postimg.cc/xdrfYT39/1674196662501.jpg" class="w-full h-48 object-cover">
                         <div class="p-6">
-                            <h4 class="font-bold text-lg mb-2">Certificate of Perticipation on ISO/ISE 17025:2017 (BAB)</h4>
+                            <h4 class="font-bold text-lg mb-2">Certificate of Participation on ISO/IEC 17025:2017 (BAB)</h4>
                             <p class="text-sm text-gray-400 leading-relaxed">Bangladesh Accreditation Board (BAB), Ministry of Industries.</p>
                         </div>
                     </div>
@@ -1323,6 +1232,7 @@
                     </div>
 
                     <!-- Duplicate for Infinity effect -->
+                    <!-- training Item 1 -->
                     <div class="training-item">
                         <img src="https://i.postimg.cc/Qt3dgxF9/1654107820516.jpg" class="w-full h-48 object-cover">
                         <div class="p-6">
@@ -1334,7 +1244,7 @@
                     <div class="training-item">
                         <img src="https://i.postimg.cc/xdrfYT39/1674196662501.jpg" class="w-full h-48 object-cover">
                         <div class="p-6">
-                            <h4 class="font-bold text-lg mb-2">Certificate of Perticipation on ISO/ISE 17025:2017 (BAB)</h4>
+                            <h4 class="font-bold text-lg mb-2">Certificate of Participation on ISO/IEC 17025:2017 (BAB)</h4>
                             <p class="text-sm text-gray-400 leading-relaxed">Bangladesh Accreditation Board (BAB), Ministry of Industries.</p>
                         </div>
                     </div>
@@ -1342,98 +1252,227 @@
                     <div class="training-item">
                         <img src="https://i.postimg.cc/ZnDmQT5H/1674196717500.jpg" class="w-full h-48 object-cover">
                         <div class="p-6">
-                            <h4 class="font-bold text-lg mb-2">Technical Training Course for Calibration on Mechanical, Electro Technical, Thermal Instruments</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">ISO/IEC 17025:2017, Eastern Calibrators, 58/3, Prince Anwar Shah Rd, Kolkata, India.</p>
-                        </div>
-                    </div>
-                    <!--    training Item 4 -->
-                    <div class="training-item">
-                        <img src="https://i.postimg.cc/5tqVV5tY/1674196840765.jpg" class="w-full h-48 object-cover">
-                        <div class="p-6">
                             <h4 class="font-bold text-lg mb-2">Course in Computer Office Application</h4>
                             <p class="text-sm text-gray-400 leading-relaxed">Have a good Work knowledge and experience on The national Standard Basic (360Hrs.) 6 Month Course in Computer Office Application.</p>
                         </div>
                     </div>
-                    <!--    training Item 5 -->
+                    <!-- training Item 4 -->
+                    <div class="training-item">
+                        <img src="https://i.postimg.cc/5tqVV5tY/1674196840765.jpg" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="font-bold text-lg mb-2">(NTVQF) Level- 1 and Level-2.</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Have a good Work knowledge and experience on Solar Electrical System under National Technical & Vocational Qualification Frame Work (NTVQF) Level- 1 and Level-2.</p>
+                        </div>
+                    </div>
+                    <!--  training Item 5 -->
                     <div class="training-item">
                         <img src="https://i.postimg.cc/WpfPT1sg/1756698828124.jpg" class="w-full h-48 object-cover">
                         <div class="p-6">
-                            <h4 class="font-bold text-lg mb-2">(NTVQF) Level- 1</h4>
-                            <p class="text-sm text-gray-400 leading-relaxed">Have a good Work knowledge and experience on Solar Electrical System under National Technical & Vocational Qualification Frame Work (NTVQF) Level- 1</p>
+                            <h4 class="font-bold text-lg mb-2">Technical Training Course for Calibration on Mechanical, Electro Technical, Thermal Instruments</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">ISO/IEC 17025:2017, Eastern Calibrators, 58/3, Prince Anwar Shah Rd, Kolkata, India.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Gallery Section -->
-        <section id="gallery" class="py-16 border-t border-gray-800 light-mode:border-gray-300">
-            <div class="text-4xl font-bold mb-12 text-center gradient-text scroll-reveal">
-                <h3 class="text-3xl font-black uppercase tracking-widest"> 
-                    <i data-lucide="image" class="inline-block w-8 h-8 mr-3"></i>Gallery
+        <!-- 4. Projects Section -->
+        <section id="projects" class="py-24 border-t border-white/5">
+            <div class="text-center mb-16 scroll-reveal">
+                <h3 class="text-4xl font-bold mb-12 text-center gradient-text scroll-reveal">
+                    <i data-lucide="folder-check" class="inline-block w-8 h-8 mr-3"></i> Projects
                 </h3>
-                
-                <p class="text-gray-500"><span class="text-blue-500 font-bold"></span></p>
-                
             </div>
             
-            <div class="gallery-container">
-                <!-- Project 1 -->
-                <div class="unfold-card">
-                    <ul class="fragment-list">
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600);"></li>
-                    </ul>
-                    <div class="card-label">
-                        <h4>Technical Support</h4>
-                        <p class="text-xs text-gray-500">Service Excellence</p>
+            <div id="pj-soon">
+            <div class="max-w-4xl mx-auto spotlight-card scroll-reveal">
+                <div class="spotlight-inner" id="spotlight-trigger">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i data-lucide="lock" class="text-blue-500 w-8 h-8"></i>
+                    </div>
+                    
+                    <h2 class="spotlight-text flex text-center justify-center">Coming Soon!</h2>
+                    
+                    <p class="text-white-500 light-mode:text-black-800 font-medium mt-6 text-center max-sm">
+                        Currently focused on developing innovative solutions in textile laboratory machinery servicing. Detailed project showcases and case studies will be featured here soon, highlighting successful installations, complex troubleshooting achievements, and advanced calibration projects.
+                    </p>
+                    
+                    <div class="mt-10 flex gap-3">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></span>
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 bg-blue-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
                     </div>
                 </div>
+            </div>
+            </div>
+            <div class="pj-track" id="pj-grid"></div>
+            <div class="pj-arrows">
+                <button type="button" class="pj-btn" id="pj-prev" aria-label="Previous projects">&#8249;</button>
+                <button type="button" class="pj-btn" id="pj-next" aria-label="Next projects">&#8250;</button>
+            </div>
+        </section>
 
-                <!-- Project 2 -->
-                <div class="unfold-card">
-                    <ul class="fragment-list">
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600);"></li>
-                    </ul>
-                    <div class="card-label">
-                        <h4>Calibration Lab</h4>
-                        <p class="text-xs text-gray-500">Accuracy & Data</p>
-                    </div>
-                </div>
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-16 border-t border-gray-800 light-mode:border-gray-300">
+            <h3 class="text-4xl font-bold mb-10 text-center gradient-text scroll-reveal">
+                <i data-lucide="image" class="inline-block w-8 h-8 mr-3"></i> Gallery
+            </h3>
+            <div class="pg-filters" id="pg-filters"></div>
+            <div class="pg-grid" id="pg-grid"></div>
+            <p id="pg-empty" class="text-center text-gray-500" hidden>Photos coming soon.</p>
+            <button type="button" class="pg-more" id="pg-more">Load More</button>
+        </section>
 
-                <!-- Project 3 -->
-                <div class="unfold-card">
-                    <ul class="fragment-list">
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                        <li style="background-image:url(https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600);"></li>
-                    </ul>
-                    <div class="card-label">
-                        <h4>Compliance Audit</h4>
-                        <p class="text-xs text-gray-500">Global Standards</p>
+        <!-- Brands Section -->
+        <section id="brands" class="py-16 border-t border-gray-800 light-mode:border-gray-300">
+            <h3 class="text-4xl font-bold mb-10 text-center gradient-text scroll-reveal">Brands I Work With</h3>
+            <div class="br-window">
+              <div class="br-track">
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/daelim.png" alt="Daelim Starlet logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Daelim Starlet</span>
                     </div>
+                    <h4 class="font-bold mt-3">Daelim Starlet</h4>
+                    <p class="text-sm text-gray-400">Laboratory dyeing machines</p>
                 </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/electrolux.png" alt="Electrolux logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Electrolux</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Electrolux</h4>
+                    <p class="text-sm text-gray-400">Washers, dryers and ironers</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/verivide.png" alt="VeriVide logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>VeriVide</span>
+                    </div>
+                    <h4 class="font-bold mt-3">VeriVide</h4>
+                    <p class="text-sm text-gray-400">Light boxes for colour assessment</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/pantone.png" alt="Pantone logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Pantone</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Pantone</h4>
+                    <p class="text-sm text-gray-400">Colour standards</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/sdc.png" alt="SDC logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>SDC</span>
+                    </div>
+                    <h4 class="font-bold mt-3">SDC</h4>
+                    <p class="text-sm text-gray-400">Textile testing materials</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/kuris.png" alt="KURIS logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>KURIS</span>
+                    </div>
+                    <h4 class="font-bold mt-3">KURIS</h4>
+                    <p class="text-sm text-gray-400">Auto cutters and spreading machines</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/algotex.png" alt="Algotex logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Algotex</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Algotex</h4>
+                    <p class="text-sm text-gray-400">Cutter-plotters and plotters</p>
+                </div>
+                <div class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/zsk.png" alt="ZSK logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>ZSK</span>
+                    </div>
+                    <h4 class="font-bold mt-3">ZSK</h4>
+                    <p class="text-sm text-gray-400">Embroidery machines</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/daelim.png" alt="Daelim Starlet logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Daelim Starlet</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Daelim Starlet</h4>
+                    <p class="text-sm text-gray-400">Laboratory dyeing machines</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/electrolux.png" alt="Electrolux logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Electrolux</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Electrolux</h4>
+                    <p class="text-sm text-gray-400">Washers, dryers and ironers</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/verivide.png" alt="VeriVide logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>VeriVide</span>
+                    </div>
+                    <h4 class="font-bold mt-3">VeriVide</h4>
+                    <p class="text-sm text-gray-400">Light boxes for colour assessment</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/pantone.png" alt="Pantone logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Pantone</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Pantone</h4>
+                    <p class="text-sm text-gray-400">Colour standards</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/sdc.png" alt="SDC logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>SDC</span>
+                    </div>
+                    <h4 class="font-bold mt-3">SDC</h4>
+                    <p class="text-sm text-gray-400">Textile testing materials</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/kuris.png" alt="KURIS logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>KURIS</span>
+                    </div>
+                    <h4 class="font-bold mt-3">KURIS</h4>
+                    <p class="text-sm text-gray-400">Auto cutters and spreading machines</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/algotex.png" alt="Algotex logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>Algotex</span>
+                    </div>
+                    <h4 class="font-bold mt-3">Algotex</h4>
+                    <p class="text-sm text-gray-400">Cutter-plotters and plotters</p>
+                </div>
+                <div aria-hidden="true" class="card-glow br-card p-4 text-center">
+                    <div class="bg-white rounded-lg h-24 flex items-center justify-center p-3">
+                        <img src="images/brands/zsk.png" alt="ZSK logo" class="max-h-full max-w-full object-contain"
+                             onerror="this.nextElementSibling.hidden=false; this.remove();">
+                        <span class="text-xl font-bold text-gray-800" hidden>ZSK</span>
+                    </div>
+                    <h4 class="font-bold mt-3">ZSK</h4>
+                    <p class="text-sm text-gray-400">Embroidery machines</p>
+                </div>
+              </div>
             </div>
         </section>
 
@@ -1516,10 +1555,10 @@
                     <div class="flex space-x-4 px-4 items-center h-16 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-200">
                         <!-- LinkedIn -->
                         <a href="https://www.linkedin.com/in/md-shahjalal-shakil/" target="_blank" class="text-gray-400 hover:text-blue-400 light-mode:hover:text-blue-600 transition hover:scale-110" title="LinkedIn">
-                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                            <span class="w-6 h-6 flex items-center justify-center text-xl font-extrabold leading-none" aria-hidden="true">in</span>
                         </a>
                         <!-- WhatsApp -->
-                        <a href="https://wa.me/+8801640327275" target="_blank" class="text-gray-400 hover:text-green-400 light-mode:hover:text-green-600 transition hover:scale-110" title="WhatsApp">
+                        <a href="https://wa.me/8801640327275" target="_blank" class="text-gray-400 hover:text-green-400 light-mode:hover:text-green-600 transition hover:scale-110" title="WhatsApp">
                             <i data-lucide="message-square" class="w-6 h-6"></i>
                         </a>
                         <!-- Email -->
@@ -1527,8 +1566,8 @@
                             <i data-lucide="at-sign" class="w-6 h-6"></i>
                         </a>
                         <!-- Facebook -->
-                         <a href="https://www.facebook.com/shahjalal.shakil.2025" target="_blank" class="text-gray-400 hover:text-red-400 light-mode:hover:text-red-600 transition hover:scale-110" title="Facebook">
-                             <i data-lucide="Facebook" class="w-6 h-6"></i>
+                         <a href="https://www.facebook.com/Md.ShahjalalShakil2" target="_blank" class="text-gray-400 hover:text-red-400 light-mode:hover:text-red-600 transition hover:scale-110" title="Facebook">
+                             <span class="w-6 h-6 flex items-center justify-center text-xl font-extrabold leading-none" aria-hidden="true">f</span>
                         </a>
                         <!-- Scroll to Contact -->
                         <a href="#contact" class="text-gray-400 hover:text-blue-400 light-mode:hover:text-blue-600 transition hover:scale-110" title="Contact Form">
@@ -1558,6 +1597,23 @@
         </div>
     </div>
 
+    <!-- Project Details Page -->
+    <div class="pj-page" id="pj-page" hidden>
+        <div class="max-w-5xl mx-auto px-4 py-6">
+            <button type="button" class="pj-btn" id="pj-back">&#8249; Back</button>
+            <div id="pj-content" class="mt-8"></div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox -->
+    <div class="pg-box" id="pg-box" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button type="button" class="pg-btn pg-close" aria-label="Close">&times;</button>
+        <img id="pg-big" src="data:," alt="">
+        <p id="pg-text"></p>
+        <button type="button" class="pg-btn pg-prev" aria-label="Previous">&#8249;</button>
+        <button type="button" class="pg-btn pg-next" aria-label="Next">&#8250;</button>
+    </div>
+
     <!-- Footer -->
     <footer class="bg-gray-900 border-t border-gray-800 mt-16 light-mode:bg-white light-mode:border-gray-300 transition duration-300">
         <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center text-gray-400 light-mode:text-gray-600">
@@ -1582,32 +1638,45 @@
         const msg = document.getElementById("form-msg");
         const btnText = document.getElementById("btn-text");
 
-        form.addEventListener("submit", function (e) {
+        form.addEventListener("submit", async function (e) {
             e.preventDefault();
-
+            const button = document.getElementById("submit-btn");
+            const data = Object.fromEntries(new FormData(form));
+            button.disabled = true;
             btnText.innerText = "Sending...";
-            msg.classList.add("hidden");
-
-            emailjs.sendForm("service_6r776rh","template_nqai7bp",this).then(
-                function () {
-                    btnText.innerText = "Send Message";
-                    msg.innerText = "Message sent successfully ✅";
-                    msg.classList.remove("hidden");
-                    msg.classList.add("text-green-400");
-                    form.reset();
-                },
-                function (error) {
-                    btnText.innerText = "Send Message";
-                    msg.innerText = "Failed to send message ❌";
-                    msg.classList.remove("hidden");
-                    msg.classList.add("text-red-400");
-
-                    console.log(error);
-                }
-                
-            );
+            msg.className = "mt-4 text-center hidden";
+            try {
+                const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        service_id: "service_6r776rh",
+                        template_id: "template_nqai7bp",
+                        user_id: "tdPmYav9nalU3R2Gh",
+                        template_params: data
+                    })
+                });
+                if (!res.ok) throw new Error(res.status + " " + await res.text());
+                msg.textContent = "Message sent successfully ✅";
+                msg.className = "mt-4 text-center text-green-400";
+                form.reset();
+            } catch (error) {
+                console.error(error);
+                const text = "Name: " + data.from_name + "\nEmail: " + data.reply_to + "\n\n" + data.message;
+                const link = document.createElement("a");
+                link.href = "https://wa.me/8801640327275?text=" + encodeURIComponent(text);
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.className = "underline font-semibold";
+                link.textContent = "Send on WhatsApp instead";
+                msg.textContent = "Failed to send ❌ (" + error.message + ") ";
+                msg.appendChild(link);
+                msg.className = "mt-4 text-center text-red-400";
+            }
+            button.disabled = false;
+            btnText.innerText = "Ping Me";
         });
-        
+
 
 
         const aboutContainer = document.getElementById('about-container');
@@ -1646,12 +1715,355 @@
        
         document.addEventListener("mousemove", handleMouseMove);
         // --- Interaction Logic ---
-        const cards = document.querySelectorAll('.unfold-card');
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                card.classList.toggle('active');
+        // ============================================================
+        //  PROJECTS: protiti project-er jonno { ... } ekta block.
+        //  type = "Installation", "Calibration" ba "Service"
+        //  Chhobi: images/projects/project1/ folder-e 1.jpg, 2.jpg ...
+        // ============================================================
+        // Same machine-er description, features, specifications
+        const IR_DL6000 = {
+                about: "An IR (infrared) dyeing machine is a clean and precise laboratory sampling tool that simulates production-scale dyeing at high temperatures. Infrared radiation gives fast, uniform, oil-free heating of cotton, polyester and yarn samples. This helps optimize dye recipes, keep colour consistent and reduce bulk production errors, saving both energy and time.",
+                features: [
+                    "Wireless sensor, so the temperature sensor needs no maintenance (patent and design registered)",
+                    "Dyeing pots rotate 360° for even dyeing",
+                    "DLS-8800 microprocessor controller with durable 32-bit CPU",
+                    "Suitable for knit, woven and yarn dyeing",
+                    "Handles spandex (poly, nylon/Tactel, acetate), P/matte, jersey and polar fleece",
+                    "Handles blended fabric, microfiber, P/N, P/W, A/N and P/A",
+                    "Next dyeing can be reserved to save time",
+                    "No gas, very quiet, safe and economical compared with a PEG machine",
+                    "Pressed and electronically processed pots help prevent contamination",
+                    "Pot sizes: 150, 300, 500, 1000, 2000 and 3000 ml (depending on model and option)",
+                    "Manual dosing system for reactive dyeing (optional)",
+                    "Large LCD graphic display of dyeing status",
+                    "Easy installation thanks to air cooling",
+                    "Languages: Korean, English, Chinese and German"
+                ],
+                specs: [
+                    ["Model", "DL-6000 Plus (Starlet-3)"],
+                    ["Number of specimens", "16 or 24 pots (installed: 24 pots)"],
+                    ["Test pot", "150 ml standard; 300 ml and 500 ml optional"],
+                    ["Temperature controller", "DLS-8800 (5.6-inch colour touch panel)"],
+                    ["Temperature range", "25 to 140 °C"],
+                    ["Temperature accuracy", "±0.5 °C at 130 °C"],
+                    ["Rotating speed", "0 to 60 r/min"],
+                    ["Infrared heater", "3600 W"],
+                    ["Cooling system", "Fan air circulation"],
+                    ["Drive motor", "200 W (inverter control)"],
+                    ["Power source", "220 VAC, 50/60 Hz, single phase, 4 kW"],
+                    ["Weight (approx.)", "150 kg (±5 kg)"],
+                    ["Dimensions (approx.)", "850 (W) x 760 (D) x 1000 (H) mm"]
+                ]
+        };
+        const PROJECTS = [
+            {
+                name: "Daelim Starlet IR Dyeing Machine Installation",
+                type: "Installation",
+                company: "Modele De Capital Industries Limited",
+                machine: "Daelim Starlet IR Dyeing Machine, DL-6000 Plus (24 Pot), 4 Units",
+                details: "Installed four Daelim Starlet DL-6000 Plus 24-pot infrared laboratory dyeing machines at Modele De Capital Industries Limited. After installation, trained the company's team on programming and operating the machines. These machines simulate production dyeing on lab samples, using infrared heating for fast and uniform, oil-free heating, with a temperature range of 25 to 140 °C and a 5.6-inch colour touch panel controller.",
+                folder: "images/projects/project1",
+                ...IR_DL6000,
+                videos: []   // YouTube link: ["https://youtu.be/XXXXXXXXXXX"]
+            },
+            // { name: "Project name", type: "Installation", company: "Company name", machine: "Machine name",
+            //   details: "What was done.", folder: "images/projects/project1" },
+            {
+                name: "Daelim Starlet IR Dyeing Machine Installation",
+                type: "Installation",
+                company: "Simtex Industries PLC.",
+                machine: "Daelim Starlet IR Dyeing Machine, DL-6000 Plus (24 Pot), 2 Units",
+                details: "Installed two Daelim Starlet DL-6000 Plus 24-pot infrared laboratory dyeing machines at Simtex Industries PLC.",
+                folder: "images/projects/project2",
+                ...IR_DL6000,
+                videos: []
+            },
+            {
+                name: "Daelim Starlet IR Dyeing Machine Installation",
+                type: "Installation",
+                company: "Arkay Knit Dyeing Mills Ltd.",
+                machine: "Daelim Starlet IR Dyeing Machine, DL-6000 Plus (300 ml Pot), 3 Units",
+                details: "Installed three Daelim Starlet DL-6000 Plus infrared laboratory dyeing machines with 300 ml pots at Arkay Knit Dyeing Mills Ltd.",
+                folder: "images/projects/project3",
+                ...IR_DL6000,
+                specs: IR_DL6000.specs.map(([name, value]) =>
+                    name === "Number of specimens" ? [name, "16 or 24 pots"] :
+                    name === "Test pot" ? [name, "300 ml (installed); 150 ml is standard"] : [name, value]),
+                videos: []
+            },
+        ];
+
+        // ============================================================
+        //  GALLERY: chhobi nijer folder-e rakhun, naam din 1.jpg, 2.jpg, 3.jpg ...
+        //  Code-e kichu likhte hobe na. Majhe kono number baad diben na.
+        //  links: online chhobir link (postimg) dite chaile ekhane likhun.
+        // ============================================================
+        const ALBUMS = [
+            { name: "Installation", folder: "images/installation", links: [] },
+            { name: "Service", folder: "images/service", links: [] },
+            { name: "Training", folder: "images/training", links: [] },
+        ];
+        const TYPES = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+
+        (function () {
+            const $ = id => document.getElementById(id);
+            const grid = $('pg-grid'), more = $('pg-more'), box = $('pg-box'), empty = $('pg-empty');
+            const STEP = 8;
+            let viewing = ALBUMS[0], current = 0;
+
+            const tryLoad = src => new Promise(done => {
+                const im = new Image();
+                im.onload = () => done(src);
+                im.onerror = () => done(null);
+                im.src = src;
             });
-        });
+            async function find(a, n) {
+                for (const t of TYPES) {
+                    const src = await tryLoad(a.folder + '/' + n + '.' + t);
+                    if (src) return src;
+                }
+                return null;
+            }
+
+            // ekta album-er porer kichu chhobi khoje
+            function loadBatch(a) {
+                if (!a.loading) a.loading = (async () => {
+                    const found = await Promise.all(Array.from({ length: STEP }, (_, k) => find(a, a.next + k)));
+                    for (const src of found) {
+                        if (!src) { a.done = true; break; }
+                        a.photos.push(src);
+                    }
+                    a.next += STEP;
+                    a.loading = null;
+                })();
+                return a.loading;
+            }
+
+            let tab, limit = STEP, turn = 0;
+            const all = () => tab.albums.flatMap(a => a.photos);
+
+            async function render() {
+                const mine = ++turn;
+                more.textContent = 'Loading...';
+                more.disabled = true;
+                while (all().length <= limit) {
+                    const next = tab.albums.find(a => !a.done);
+                    if (!next) break;
+                    await loadBatch(next);
+                    if (mine !== turn) return;
+                }
+                const set = { name: tab.name, photos: all() };
+                set.photos.slice(grid.children.length, limit).forEach(src => {
+                    const i = grid.children.length;
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'pg-item';
+                    const img = document.createElement('img');
+                    img.src = src; img.alt = tab.name + ' ' + (i + 1); img.loading = 'lazy';
+                    item.appendChild(img);
+                    item.addEventListener('click', () => { viewing = { name: set.name, photos: all() }; show(i); });
+                    grid.appendChild(item);
+                });
+                more.textContent = 'Load More';
+                more.disabled = false;
+                more.hidden = set.photos.length <= limit;
+                empty.hidden = set.photos.length > 0;
+            }
+
+            function openTab(next, btn) {
+                tab = next; limit = STEP;
+                document.querySelectorAll('.pg-filter').forEach(x => x.classList.toggle('active', x === btn));
+                grid.textContent = '';
+                more.hidden = false;
+                empty.hidden = true;
+                render();
+            }
+
+            ALBUMS.forEach(a => Object.assign(a, { photos: [...a.links], next: 1, done: false, loading: null }));
+            [{ name: 'All', albums: ALBUMS }, ...ALBUMS.map(a => ({ name: a.name, albums: [a] }))].forEach(t => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pg-filter';
+                btn.textContent = t.name;
+                btn.addEventListener('click', () => openTab(t, btn));
+                $('pg-filters').appendChild(btn);
+            });
+            more.addEventListener('click', () => { limit += STEP; render(); });
+
+            function show(i) {
+                const list = viewing.photos;
+                current = (i + list.length) % list.length;
+                const title = viewing.name + '  (' + (current + 1) + ' / ' + list.length + ')';
+                $('pg-big').src = list[current]; $('pg-big').alt = title;
+                $('pg-text').textContent = title;
+                box.classList.add('open');
+                document.body.classList.add('menu-open');
+            }
+            function hide() {
+                box.classList.remove('open');
+                document.body.classList.remove('menu-open');
+            }
+            box.querySelector('.pg-close').addEventListener('click', hide);
+            box.querySelector('.pg-prev').addEventListener('click', () => show(current - 1));
+            box.querySelector('.pg-next').addEventListener('click', () => show(current + 1));
+            box.addEventListener('click', e => { if (e.target === box) hide(); });
+            document.addEventListener('keydown', e => {
+                if (!box.classList.contains('open')) return;
+                if (e.key === 'Escape') hide();
+                if (e.key === 'ArrowLeft') show(current - 1);
+                if (e.key === 'ArrowRight') show(current + 1);
+            });
+            let startX = 0;
+            box.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+            box.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+            });
+            // Project cards + details page
+            const el = (tag, cls, text) => {
+                const x = document.createElement(tag);
+                x.className = cls;
+                if (text) x.textContent = text;
+                return x;
+            };
+            const meta = pr => [
+                el('p', 'text-xs font-bold uppercase tracking-widest text-blue-500 mb-2', pr.type),
+                el('h4', 'text-2xl font-bold mb-2', pr.name),
+                el('p', 'font-semibold', 'Company: ' + pr.company),
+                el('p', 'font-semibold mb-3', 'Machine: ' + pr.machine)
+            ];
+            const videoId = url => (url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/) || [])[1];
+            const sets = new Map();
+
+            // folder-er shob chhobi ek ek kore khoje
+            function photoSet(pr) {
+                if (sets.has(pr)) return sets.get(pr);
+                const set = { name: pr.name, folder: pr.folder, photos: [], onphoto: null };
+                sets.set(pr, set);
+                (async () => {
+                    for (let n = 1; ; n++) {
+                        const src = await find(set, n);
+                        if (!src) break;
+                        set.photos.push(src);
+                        if (set.onphoto) set.onphoto(src, n - 1);
+                    }
+                })();
+                return set;
+            }
+
+            const page = $('pj-page'), content = $('pj-content');
+            let fromCard = false;
+
+            function showProject() {
+                const pr = PROJECTS.find(x => location.hash === '#project-' + x.folder.split('/').pop());
+                sets.forEach(set => set.onphoto = null);
+                hide();
+                content.textContent = '';
+                page.hidden = !pr;
+                document.body.classList.toggle('pj-open', !!pr);
+                if (!pr) return;
+                page.scrollTop = 0;
+                const banner = el('img', 'w-full h-56 md:h-96 object-cover rounded-2xl mb-6');
+                banner.alt = pr.name;
+                banner.hidden = true;
+                find(pr, 1).then(src => { if (src) { banner.src = src; banner.hidden = false; } });
+                content.append(banner);
+                content.append(...meta(pr), el('p', 'text-lg leading-relaxed mt-4', pr.details));
+
+                const title = text => el('h5', 'text-2xl font-bold mt-10 mb-4', text);
+                if (pr.about) content.append(title('About the Machine'), el('p', 'leading-relaxed', pr.about));
+                if (pr.features) {
+                    const ul = el('ul', 'list-disc pl-5 space-y-2');
+                    pr.features.forEach(f => ul.appendChild(el('li', '', f)));
+                    content.append(title('Features'), ul);
+                }
+                if (pr.specs) {
+                    const table = el('table', 'w-full text-sm text-left');
+                    pr.specs.forEach(([name, value]) => {
+                        const tr = el('tr', 'border-b border-gray-500/30');
+                        tr.append(el('th', 'py-3 pr-4 align-top w-2/5', name), el('td', 'py-3', value));
+                        table.appendChild(tr);
+                    });
+                    content.append(title('Specifications'), table);
+                }
+
+                const set = photoSet(pr);
+                const heading = el('h5', 'text-2xl font-bold mt-10 mb-4', 'Photos');
+                const photos = el('div', 'pg-grid');
+                const draw = (src, i) => {
+                    const item = el('button', 'pg-item');
+                    item.type = 'button';
+                    const img = el('img', '');
+                    img.src = src; img.alt = pr.name + ' ' + (i + 1); img.loading = 'lazy';
+                    item.appendChild(img);
+                    item.addEventListener('click', () => { viewing = set; show(i); });
+                    photos.appendChild(item);
+                    heading.hidden = false;
+                };
+                heading.hidden = true;
+                content.append(heading, photos);
+                set.photos.forEach(draw);
+                set.onphoto = draw;
+
+                const videos = (pr.videos || []).map(videoId).filter(Boolean);
+                if (!videos.length) return;
+                const list = el('div', 'grid md:grid-cols-2 gap-4');
+                videos.forEach(id => {
+                    if (location.protocol === 'file:') {
+                        // computer theke khulle YouTube player chole na, tai link
+                        const a = el('a', 'pj-btn text-center', 'Watch Video on YouTube');
+                        a.href = 'https://www.youtube.com/watch?v=' + id;
+                        a.target = '_blank';
+                        a.rel = 'noopener';
+                        list.appendChild(a);
+                    } else {
+                        const frame = el('iframe', 'pj-video');
+                        frame.title = pr.name + ' video';
+                        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                        frame.allow = 'fullscreen; encrypted-media; picture-in-picture';
+                        frame.src = 'https://www.youtube.com/embed/' + id;
+                        list.appendChild(frame);
+                    }
+                });
+                content.append(el('h5', 'text-2xl font-bold mt-10 mb-4', 'Videos'), list);
+            }
+
+            PROJECTS.forEach(async pr => {
+                $('pj-soon').hidden = true;
+                const card = el('article', 'card-glow overflow-hidden text-left');
+                const img = el('img', 'w-full h-56 object-cover');
+                img.alt = pr.name;
+                img.hidden = true;
+                const body = el('div', 'p-6');
+                const short = pr.details.split('. ')[0].replace(/\.$/, '') + '.';
+                const btn = el('button', 'pj-btn mt-4', 'View Details');
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                    fromCard = true;
+                    location.hash = 'project-' + pr.folder.split('/').pop();
+                });
+                body.append(...meta(pr), el('p', 'leading-relaxed', short), btn);
+                card.append(img, body);
+                $('pj-grid').appendChild(card);
+                const cover = await find(pr, 1);
+                if (cover) { img.src = cover; img.hidden = false; }
+            });
+
+            [['pj-prev', -1], ['pj-next', 1]].forEach(([id, dir]) => $(id).addEventListener('click', () => {
+                const track = $('pj-grid');
+                track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 20), behavior: 'smooth' });
+            }));
+            $('pj-back').addEventListener('click', () => {
+                if (fromCard) { history.back(); return; }
+                history.replaceState(null, '', location.pathname + location.search);
+                showProject();
+                $('projects').scrollIntoView();
+            });
+            window.addEventListener('hashchange', showProject);
+            showProject();
+
+            $('pg-filters').firstChild.click();
+        })();
 
 
 
